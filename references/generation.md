@@ -4,12 +4,12 @@
 
 ## 配置
 
-在当前进程安全设置 `OPENAI_API_KEY`，不要把密钥写入项目或聊天。`OPENAI_BASE_URL` 默认为 `https://api.openai.com/v1`。项目现有配置曾使用 `https://apinebula.ai/v1` 和 `gpt-image-2.6`，这是第三方兼容服务配置，使用前由用户自行设置 `OPENAI_BASE_URL` 并确认其账户、模型和接口可用性。`IMAGE_MODEL` 可覆盖默认模型，也可用 `--model` 指定。此前对话中的 `gpt-image-2.6` 可能是服务方模型标识，本项目未验证其官方可用性。
+设置 `OPENAI_API_KEY` 和所选服务的 `OPENAI_BASE_URL`。基础地址默认为 `https://api.openai.com/v1`。`IMAGE_MODEL` 或 `--model` 可覆盖默认模型 `gpt-image-2.6`。模型标识和参数的可用性取决于所用服务，请查阅服务文档。
 
 PowerShell 示例，密钥通过安全方式自行设置后执行：
 
 ```powershell
-$env:OPENAI_BASE_URL = 'https://apinebula.ai/v1'
+$env:OPENAI_BASE_URL = 'https://your-provider.example/v1'
 python scripts/generate.py --prompt-file prompt.txt --out output/painting.png --quality high --size 1536x1024 --record-file output/run.json
 ```
 
